@@ -1,0 +1,15 @@
+services:
+  family-cookbook:
+    build: .
+    container_name: family-cookbook
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/cookbook.sqlite
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "4781:4781"
+    volumes:
+      - ./server/data:/app/data
+      - ./server/uploads:/app/uploads
